@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5174",
+    "prebuild": "npm run build -w @flex/shared",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
