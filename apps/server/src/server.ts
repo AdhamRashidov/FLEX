@@ -10,7 +10,25 @@ const app = express();
 
 // ── Asosiy Middleware'lar ──────────────────────
 app.use(helmet());
-app.use(cors({ origin: config.cors.origins, credentials: true }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Mobile applar, botlar, curl yoki server-to-server so'rovlar uchun origin bo'lmaydi
+      if (!origin) return callback(null, true);
+      // Ruxsat berilgan originlar, .vercel.app domenlari yoki development muhiti
+      if (
+        config.cors.origins.includes(origin) ||
+        origin.endsWith('.vercel.app') ||
+        origin.includes('localhost') ||
+        config.isDev
+      ) {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(requestTracer);

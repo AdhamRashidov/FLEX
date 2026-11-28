@@ -1,6 +1,7 @@
 import type { ApiResponse, ApiError, Pagination } from '@flex/shared';
 
-const BASE_URL = '/api/v1';
+const API_HOST = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const BASE_URL = `${API_HOST}/api/v1`;
 
 export interface PaginatedData<T> {
   items: T[];
