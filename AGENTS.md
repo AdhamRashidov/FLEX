@@ -23,8 +23,8 @@ Har bir do'kon o'z Telegram boti orqali mijozlarga o'z Mini App do'konini taqdim
 |---|---|---|---|
 | **Database** | **Neon.tech** (PostgreSQL 16) | Frankfurt AWS pooler | Barcha jadvallar va do'konlar ma'lumotlari |
 | **Backend** | **Render.com** (Web Service) | `flex` Web Service | REST API, Webhooklar, POS integratsiya |
-| **Client Frontend** | **Vercel** | `flex-client` (`apps/client`) | Xaridorlar Telegram Mini App'i |
-| **Admin Frontend** | **Vercel** | `flex-admin` (`apps/admin`) | Do'kondor va Super Admin Dashboardi |
+| **Client Frontend** | **Vercel** | `flex-client` (`https://flex-client-eta.vercel.app`) | Xaridorlar Telegram Mini App'i |
+| **Admin Frontend** | **Vercel** | `flex-admin` (`https://flex-admin-orpin.vercel.app`) | Do'kondor va Super Admin Dashboardi |
 
 ---
 
@@ -61,13 +61,19 @@ vercel login
 ### Loglarni kuzatish va Monitoring:
 ```bash
 # Jonli loglarni oqim (stream) ko'rinishida kuzatish:
-vercel logs <deployment-url-yoki-domen> --follow
+vercel logs --scope adhams-projects-45c04bd4 --project flex-client --follow
+vercel logs --scope adhams-projects-45c04bd4 --project flex-admin --follow
 
 # So'nggi xatoliklar va so'rovlar tarixini ko'rish:
-vercel logs <deployment-url-yoki-domen>
+vercel logs --scope adhams-projects-45c04bd4 --project flex-client
+vercel logs --scope adhams-projects-45c04bd4 --project flex-admin
 
 # Deployment holati va konfiguratsiyasini tekshirish:
-vercel inspect <deployment-url-yoki-domen>
+vercel inspect --scope adhams-projects-45c04bd4 https://flex-client-eta.vercel.app
+vercel inspect --scope adhams-projects-45c04bd4 https://flex-admin-orpin.vercel.app
+
+# Barcha Vercel loyihalarini ko'rish:
+vercel project ls
 ```
 
 ### Build va Monorepo qoidasi:
